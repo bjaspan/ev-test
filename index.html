@@ -19,6 +19,7 @@
     <div class="wrapper">
 	<div class="header">
 	    <div class="header-holder-senate">
+		<button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
 		<div class="bar">
 		    <div class="date"><span class="month">Nov.</span><span class="day">02</span></div>
 		    <a class="text-electoral" href="https://www.electoral-vote.com">electoral-vote.com</a>
@@ -62,7 +63,7 @@
 	<div class="main">
 	    <div class="container">
 		<div class="section">
-		    <div class="aside">
+		    <div class="aside" id="main-nav">
 			<div class="box">
 			    <div class="holder">
 				<div class="frame">
@@ -1471,5 +1472,28 @@ If you wish to contact us, please use one of these addresses. For the first two,
 
 	</div>
     </div>
+<script type="text/javascript">
+// Mobile hamburger menu: toggle the main navigation popup.
+(function () {
+    var btn = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('main-nav');
+    if (!btn || !nav) return;
+    function setOpen(open) {
+        document.body.classList.toggle('nav-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!document.body.classList.contains('nav-open'));
+    });
+    document.addEventListener('click', function (e) {
+        if (!document.body.classList.contains('nav-open')) return;
+        if (!nav.contains(e.target) || e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+    });
+})();
+</script>
 </body>
 </html>

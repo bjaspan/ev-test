@@ -444,6 +444,11 @@ form, fieldset{
 	margin: -2px 0 0 -28px;
 }
 
+/* Hamburger button for the mobile menu; hidden on desktop. */
+.nav-toggle {
+	display: none;
+}
+
 .nav-phone {
 	list-style: none;
 	padding: 0;
@@ -2147,9 +2152,94 @@ div.headline-spacer {
     display: contents;
   }
 
-  /* Navigation menu ("Welcome & FAQs", etc.): hide on mobile */
+  /* Navigation menu ("Welcome & FAQs", etc.): hidden on mobile behind the
+     hamburger button; shown as a popup when body.nav-open is set. */
   .section .aside:first-child {
     display: none;
+  }
+
+  .header-holder,
+  .header-holder-senate {
+    position: relative;
+  }
+
+  .nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-top: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  .nav-toggle span {
+    display: block;
+    height: 3px;
+    background: #3165d4;
+    border-radius: 2px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .nav-open .nav-toggle span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .nav-open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .main {
+    position: relative;
+  }
+  .nav-open .section .aside:first-child {
+    display: block;
+    position: absolute;
+    top: 4px;
+    left: 10px;
+    z-index: 1000;
+    width: auto;
+    max-width: calc(100% - 20px);
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  }
+  .nav-open .section .aside:first-child .box,
+  .nav-open .section .aside:first-child .holder,
+  .nav-open .section .aside:first-child .frame {
+    display: block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+  .nav-open .section .aside:first-child .nav {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 4px 0;
+  }
+  .nav-open .section .aside:first-child .nav li {
+    padding: 0;
+  }
+  .nav-open .section .aside:first-child .nav a {
+    display: block;
+    padding: 10px 16px 10px 44px;
+    font-size: 16px;
+  }
+  .nav-open .section .aside:first-child .nav a img {
+    margin: 0 0 0 -32px;
   }
 
   /* Hide Legend Box ("Strongly Dem, Likely Dem, ..."), Map Algorithm, and Historical Date Box on Mobile */
