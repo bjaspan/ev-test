@@ -2069,26 +2069,107 @@ div.headline-spacer {
     margin-right: 10px;
   }
 
-  /* --- Header: hide big red and blue banners on mobile, show only date and score-holder --- */
+  /* --- Internal pages (senate_polls.html, etc.): fluid width so text reflows;
+     wide tables scroll horizontally on their own (see "table" rule below) --- */
+  .internal-body,
+  .internal-body-feature {
+    min-width: 0;
+  }
+  .container-int,
+  .container-int-feature {
+    width: auto;
+    margin: 10px 0 0;
+  }
+  .section-int {
+    width: auto;
+    margin: 0;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  /* --- Header: keep the red banner (date, electoral-vote.com, ad) on mobile,
+     scaled to fit; on the main page the Dem/GOP score box sits in a blue band
+     just below it, as on desktop --- */
   .header {
     background: none;
     overflow: visible;
   }
 
   .header-holder,
-  .header-holder-senate {
+  .header-holder-senate,
+  .header-holder-int,
+  .header-holder-int-feature {
     background: none;
-    padding: 10px 10px 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
+    padding: 0;
   }
 
-  .header-holder-int,
-  .header-holder-int-feature,
-  .header .text-electoral,
-  .header .placeholder,
+  /* Red banner. The background image is red on top and blue on the bottom
+     half, so scale it to twice the bar's height to show only the red part. */
+  .header .bar {
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 0 6px 10px;
+    background: #8f1111 url(Art/bg-header-c2.jpg) no-repeat 0 0;
+    background-size: auto 200%;
+  }
+  .header .bar:after {
+    display: none;
+  }
+
+  /* Date: compact one-line "Nov. 02" in the ribbon's colors, same size as
+     the electoral-vote.com logo and sharing its baseline */
+  .header .date {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 1px 7px 3px;
+    background: linear-gradient(#f5f5fb, #cdcde2);
+    border-radius: 3px;
+    font-size: 33px;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: baseline;
+  }
+  .header .date .month,
+  .header .date .day {
+    display: inline;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .header .date .day {
+    margin-left: 0.25em;
+  }
+
+  /* Logo is a background image; give it an empty line box whose baseline
+     sits exactly at the baseline of the lettering (26px down in the image)
+     so the date can align to it. */
+  .header .text-electoral {
+    float: none;
+    margin: 10px 0;
+    flex-shrink: 0;
+    align-self: baseline;
+    font-size: 0;
+    line-height: 0;
+    height: 19px;
+    padding-top: 26px;
+  }
+
+  /* Ad: shrink to fit the screen width */
+  .header .placeholder {
+    float: none;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .header .placeholder img {
+    max-width: 100%;
+    height: auto;
+  }
+
   .header .main-on-senate-page,
   .header .link-box,
   .header .blue-box,
@@ -2096,31 +2177,27 @@ div.headline-spacer {
   .header .needed-box,
   .header .score-box .title,
   .header .score-box .title2,
-  .header .bar:after,
   .score-holder:after {
     display: none;
   }
 
-  .header .bar,
-  .header .panel,
-  .header .score-box {
-    display: contents;
+  /* Blue band with the Dem/GOP score box */
+  .header .panel {
+    width: auto;
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    padding: 8px 10px;
+    background: #3565cc;
   }
 
-  .header .date {
-    background: none;
-    width: auto;
-    padding: 0;
+  .header .score-box {
     float: none;
-    margin: 0;
-    flex-shrink: 0;
+    padding: 0;
   }
 
   .header .score-holder {
     width: auto;
-    background: #3165d4;
-    padding: 10px 14px;
-    border-radius: 6px;
     display: flex;
     align-items: center;
   }
@@ -2410,6 +2487,18 @@ div.headline-spacer {
 
 /* Additional tweaks for very narrow screens (phones in portrait) */
 @media screen and (max-width: 600px) {
+
+  /* Smaller "electoral-vote.com" logo (a sprite, so scale the whole sheet) */
+  .header .text-electoral {
+    width: 224px;
+    height: 14px;
+    padding-top: 20px;
+    background-size: 750px 750px;
+    background-position: -150px 0;
+  }
+  .header .date {
+    font-size: 25px;
+  }
 
   body {
     padding: 5px;
