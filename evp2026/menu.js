@@ -12,7 +12,10 @@
  * sub-path.
  */
 (function () {
-    // Keep in sync with the sidebar menu (<ul class="nav">) in /index.html.
+    // [link, icon, label]: relative to this script's directory, or absolute URLs.
+    // Generated from the sidebar menu (<ul class="nav">) in /index.html by
+    // .github/scripts/scrape.py; edits between the markers are overwritten.
+    // BEGIN ITEMS
     var ITEMS = [
         ['Info/welcome.html', 'Art/Icon-welcome.gif', 'Welcome & FAQs'],
         ['Senate/senate_polls.html', 'Art/Icon-table.gif', 'Table of Senate polls'],
@@ -24,9 +27,14 @@
         ['Info/bloggers.html', 'Art/Icon-mouth.gif', 'Icons for bloggers'],
         ['Info/datagalore.html', 'Art/Icon-data.gif', 'Data galore']
     ];
+    // END ITEMS
 
     var script = document.currentScript;
     var base = script ? script.src.replace(/[^\/]*$/, '') : '';
+
+    function url(path) {
+        return /^[a-z]+:/i.test(path) ? path : base + path;
+    }
 
     function init() {
         var bar = document.querySelector('.header .bar');
@@ -48,11 +56,13 @@
         ITEMS.forEach(function (item) {
             var li = document.createElement('li');
             var a = document.createElement('a');
-            a.href = base + item[0];
-            var img = document.createElement('img');
-            img.src = base + item[1];
-            img.alt = '';
-            a.appendChild(img);
+            a.href = url(item[0]);
+            if (item[1]) {
+                var img = document.createElement('img');
+                img.src = url(item[1]);
+                img.alt = '';
+                a.appendChild(img);
+            }
             a.appendChild(document.createTextNode(item[2]));
             li.appendChild(a);
             ul.appendChild(li);
